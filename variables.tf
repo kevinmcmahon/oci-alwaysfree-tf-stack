@@ -41,15 +41,15 @@ variable "name_prefix" {
 }
 
 variable "ocpus" {
-  description = "Number of ARM OCPUs (Always Free max: 4 total across all instances)"
+  description = "Number of ARM OCPUs (Always Free max: 2 total across all instances)"
   type        = number
-  default     = 4
+  default     = 2
 }
 
 variable "memory_in_gbs" {
-  description = "Memory in GB (Always Free max: 24 total across all instances)"
+  description = "Memory in GB (Always Free max: 12 total across all instances)"
   type        = number
-  default     = 24
+  default     = 12
 }
 
 variable "boot_volume_size_in_gbs" {

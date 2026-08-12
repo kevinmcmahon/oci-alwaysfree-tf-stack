@@ -13,8 +13,8 @@ Terraform stack that provisions an Always Free ARM instance on Oracle Cloud, wit
 * 1 Public Subnet
 * 1 Internet Gateway
 * A managed default security list with public Tailscale UDP and optional scoped Bootstrap SSH
-* Up to 4 ARM Compute Instances
-* Up to 24GB Memory
+* Up to 2 ARM Compute Instances (2 OCPUs total)
+* Up to 12GB Memory
 * Up to 200GB Block Storage
 
 ---
@@ -90,8 +90,8 @@ Only `compartment_id` and `region` are required. Everything else has sensible de
 | `ssh_public_key` | `string` | `null` | SSH public key string. If null, reads from `ssh_public_key_path`. |
 | `ssh_public_key_path` | `string` | `~/.ssh/id_ed25519.pub` | Path to SSH public key file (used when `ssh_public_key` is null) |
 | `name_prefix` | `string` | `"oci-arm"` | Prefix for resource display names and DNS labels |
-| `ocpus` | `number` | `4` | ARM OCPUs (Always Free max: 4 total) |
-| `memory_in_gbs` | `number` | `24` | Memory in GB (Always Free max: 24 total) |
+| `ocpus` | `number` | `2` | ARM OCPUs (Always Free max: 2 total) |
+| `memory_in_gbs` | `number` | `12` | Memory in GB (Always Free max: 12 total) |
 | `boot_volume_size_in_gbs` | `number` | `50` | Boot volume in GB (Always Free max: 200 total) |
 | `assign_public_ip` | `bool` | `true` | Keep a public IP for outbound Internet access through the Internet Gateway |
 | `bootstrap_ssh_cidr` | `string` | `null` | Temporary workstation IPv4 `/32` allowed to reach public SSH; null allows no public SSH |
@@ -124,10 +124,10 @@ The defaults stay within free-tier limits. If you change them, make sure the tot
 
 | Resource | This stack uses | Always Free limit |
 |----------|----------------|-------------------|
-| ARM OCPUs | 4 | 4 total |
-| Memory | 24 GB | 24 GB total |
+| ARM OCPUs | 2 | 2 total |
+| Memory | 12 GB | 12 GB total |
 | Boot volume | 50 GB | 200 GB total |
-| Instances | 1 | Up to 4 ARM + 2 AMD |
+| Instances | 1 | Up to 2 ARM + 2 AMD |
 | VCN | 1 | Included |
 
 **Cost Disclaimer: While this targets the Always Free tier, you are ultimately responsible for checking your OCI billing dashboard to ensure you haven't exceeded limits or selected the wrong region/shapes.**
